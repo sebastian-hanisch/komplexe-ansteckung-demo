@@ -193,7 +193,7 @@ def verdict_types(rows: list[dict]) -> tuple[str, str]:
     for r in thresholds:
         fills = [row["label"] for row in valid if row["cells"][r]["share"] >= C.FULL_SHARE]
         parts.append(f"bei r = {r} in {len(fills)} von {len(valid)} Netztypen" + (f" ({', '.join(fills)})" if 0 < len(fills) < len(valid) else ""))
-    return "info", f"Im Median füllt die Ausbreitung (mindestens {de(100 * C.FULL_SHARE, 0)} % der Knoten) das Netz " + "; ".join(parts) + ". Eine höhere Schwelle trägt in keinem Netz weiter als eine niedrigere."
+    return "info", f"Im Median füllt die Ausbreitung (mindestens {de(100 * C.FULL_SHARE, 0)} % der Knoten) das Netz " + "; ".join(parts) + ". Eine höhere Schwelle reicht in keinem Netz weiter als eine niedrigere."
 
 
 # --- E2: Abkürzungen im Ring ------------------------------------------------------------------------------------------------------------------------
@@ -340,7 +340,7 @@ def first_crossing(rows: list[dict], mode, r):
 
 
 def verdict_bridge(rows: list[dict]) -> tuple[str, str]:
-    """Verdikt zu E5: eine breite Brücke führt die Schwelle r ab einer Breite in die andere Gruppe (gemessen); dieselbe Kantenzahl mit verschiedenen Enden trägt sie nicht."""
+    """Verdikt zu E5: eine breite Brücke führt die Schwelle r ab einer Breite in die andere Gruppe (gemessen); dieselbe Kantenzahl mit verschiedenen Enden tut das nicht."""
     if not rows:
         return "warning", "Keine Läufe."
     modes = [m for m in C.BRIDGE_MODES if any(x["mode"] == m for x in rows)]
@@ -354,5 +354,5 @@ def verdict_bridge(rows: list[dict]) -> tuple[str, str]:
             text.append(f"{label} ab Breite {f}" if f is not None else f"{label} nie (bis Breite {max(x['w'] for x in rows)})")
         parts.append(f"r = {r}: " + ", ".join(text))
     spread_never = all(first_crossing(rows, C.BRIDGE_SPREAD, r) is None for r in rs if r >= 2) if C.BRIDGE_SPREAD in modes else False
-    tail = (" Gleich viele Kanten mit verschiedenen Enden tragen eine Schwelle ab 2 gar nicht: auf der anderen Seite hätte jeder Tor-Knoten nur einen übernommenen Partner." if spread_never else "")
+    tail = (" Gleich viele Kanten mit verschiedenen Enden übertragen eine Schwelle ab 2 gar nicht: auf der anderen Seite hätte jeder Tor-Knoten nur einen übernommenen Partner." if spread_never else "")
     return "info", "Die andere Gruppe wird in mindestens der Hälfte der Läufe zur Hälfte erreicht: " + "; ".join(parts) + "." + tail

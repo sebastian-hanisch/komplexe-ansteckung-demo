@@ -183,8 +183,8 @@ def test_first_crossing_and_verdict_bridge_by_hand():
     assert ev.first_crossing(exactly_half, C.BRIDGE_WIDE, 1) == 1 and ev.first_crossing(exactly_half, C.BRIDGE_WIDE, 2) is None
     kind, text = ev.verdict_bridge(rows)
     assert kind == "info" and "r = 1: breit ab Breite 1, verteilt ab Breite 1" in text and "r = 2: breit ab Breite 2, verteilt nie (bis Breite 4)" in text
-    assert "r = 3: breit ab Breite 4, verteilt nie (bis Breite 4)" in text and "tragen eine Schwelle ab 2 gar nicht" in text
+    assert "r = 3: breit ab Breite 4, verteilt nie (bis Breite 4)" in text and "übertragen eine Schwelle ab 2 gar nicht" in text
     leaky = rows[:4] + [_brow(C.BRIDGE_SPREAD, 4, 1, 0.6, 0)]
-    assert "tragen eine Schwelle ab 2 gar nicht" not in ev.verdict_bridge(leaky)[1]
-    assert "tragen eine Schwelle ab 2 gar nicht" not in ev.verdict_bridge(rows[:4])[1]
+    assert "übertragen eine Schwelle ab 2 gar nicht" not in ev.verdict_bridge(leaky)[1]
+    assert "übertragen eine Schwelle ab 2 gar nicht" not in ev.verdict_bridge(rows[:4])[1]
     assert ev.verdict_bridge([])[0] == "warning"

@@ -109,7 +109,7 @@ st.markdown(
     """
 **Sechstes Stück** der Reihe „Netzwerkanalyse“, im Ausbreitungs-Arm die Fortsetzung von Stück 5 (Einflussmaximierung): Eine Nachricht verbreitet sich schon, wenn ein Partner sie weitergibt. Ein **Verfahrenswechsel** („wir stellen erst um, wenn zwei Partner es tun“) braucht mehrere. In einem Netz von Subunternehmern und Lieferanten übernimmt ein Betrieb das neue Verfahren, sobald mindestens ***r*** seiner Partner es getan haben, oder ein Anteil **θ** seiner Partner. Eine **Startgruppe** (ein Betrieb und seine Partner) beginnt. Die Demo stellt die **einfache Ansteckung** (*r* = 1) der **komplexen** (*r* = 2, 3 oder Anteil θ) gegenüber.
 
-Die Kernfrage: **Wann reicht ein Kontakt, wann braucht es mehrere, und woran hängt es?** Der Befund hängt an der **Breite** der Verbindungen (mehrere gemeinsame Partner), nicht an der bloßen Zahl der Kanten: eine einzige Brücke trägt die einfache, aber nicht die komplexe Ansteckung. Anders als die Fall-Demos zeigt diese Demo **ein** Modell an einem wachsenden Beispiel; die Ergebnisse sind **Modellbefunde**, keine Aussagen über die Wirklichkeit.
+Die Kernfrage: **Wann reicht ein Kontakt, wann braucht es mehrere, und woran hängt es?** Der Befund hängt an der **Breite** der Verbindungen (mehrere gemeinsame Partner), nicht an der bloßen Zahl der Kanten: eine einzige Brücke reicht für die einfache, aber nicht für die komplexe Ansteckung. Anders als die Fall-Demos zeigt diese Demo **ein** Modell an einem wachsenden Beispiel; die Ergebnisse sind **Modellbefunde**, keine Aussagen über die Wirklichkeit.
 
 Weiter unten: fünf Experimente (**🔬**), der Abschnitt **🚧 Wo die Annahmen enden** und der Expander **📐 Mathematische Formulierung**.
 """
@@ -202,7 +202,7 @@ st.markdown("---")
 
 n_exp, c_exp, g_exp = settings.n, settings.c, settings.g
 runs_per_cell = len(C.LIVE_SEEDS) * C.STARTS_PER_NET
-st.subheader("🔬 Experiment 1: Welche Netze tragen welche Schwelle?")
+st.subheader("🔬 Experiment 1: Welche Netze lassen welche Schwelle zu?")
 st.caption(f"Je Netztyp und Schwelle *r* = 1, 2, 3: {runs_per_cell} Läufe ({len(C.LIVE_SEEDS)} feste Netze mit je {C.STARTS_PER_NET} Startgruppen), n = {n_exp}, c = {c_exp}, Startgruppe g = {g_exp}. "
            f"Ein Lauf füllt das Netz ab {de(100 * C.FULL_SHARE, 0)} % übernommener Betriebe.")
 
