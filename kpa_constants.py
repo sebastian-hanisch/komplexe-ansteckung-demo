@@ -21,7 +21,7 @@ C_MEANING = {
     T_GRID: "Nachbarschaft: unter 6 vier Nachbarn, 6 bis 7 mit einer Diagonale, ab 8 mit beiden Diagonalen",
     T_COMMUNITIES: "mittlerer Grad; der Anteil innen bestimmt, wie viele Kanten im eigenen Verbund bleiben (6 Verbünde)",
     T_RANDOM: "mittlerer Grad des Zufallsnetzes",
-    T_BA: "zwei Kanten je neuem Knoten, also m = c / 2 gerundet",
+    T_BA: "jeder neue Knoten bringt m = c / 2 Kanten (gerundet; bei c = 6 also 3)",
     T_POWER: "mittlerer Grad (Gradfolge mit Potenzgesetz-Exponent 2,5, Konfigurationsmodell)",
     T_TWO_GROUPS: "mittlerer Grad innerhalb jeder der beiden Gruppen; dazu die Brücke",
 }
