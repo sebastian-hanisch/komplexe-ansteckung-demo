@@ -5,7 +5,7 @@
 
 Sechstes Stück der **Netzwerkanalyse-Reihe** in der „Konzepte“-Reihe für die Website „Sebastian Hanisch – Operations Research und Machine Learning“, im Ausbreitungs-Arm die Fortsetzung der Einflussmaximierung (Stück 5, die einfache Ansteckung mit einer Wahrscheinlichkeit je Kontakt); Zusammenfluss mit Stück 3 (Breite statt Länge der Brücken) und Stück 2 (Gemeinschaften bremsen oder fördern). Die [Demo zu Kaskaden](https://sebastianhanisch-kaskaden-demo.streamlit.app/) rechnet SIR und lastbasierte Kaskaden, aber keine Schwellenregel über die Zahl oder den Anteil der Partner.
 
-Ein Betrieb in einem Netz von Subunternehmern und Lieferanten übernimmt ein neues Verfahren, sobald mindestens ***r*** seiner Partner es getan haben, oder ein Anteil **θ** seiner Partner. Eine **Startgruppe** (ein Betrieb und bis zu *g* − 1 seiner Partner) beginnt; in Runden prüfen alle Betriebe gleichzeitig, bis niemand mehr dazukommt (deterministische Schwelle, das **Bootstrap-Perkolationsmodell** der Physik). Die Demo stellt die **einfache Ansteckung** (*r* = 1) der **komplexen** (*r* = 2, 3 oder Anteil θ) gegenüber.
+Ein Betrieb in einem Netz von Subunternehmern und Lieferanten übernimmt ein neues Verfahren, sobald mindestens ***r*** seiner Partner es getan haben, oder ein Anteil **θ** seiner Partner. Eine **Startgruppe** (ein Betrieb und bis zu *g* − 1 seiner Partner) beginnt; in Runden prüfen alle Betriebe gleichzeitig, bis niemand mehr dazukommt (deterministische Schwelle, als **Bootstrap-Perkolation** bekannt). Die Demo stellt die **einfache Ansteckung** (*r* = 1) der **komplexen** (*r* = 2, 3 oder Anteil θ) gegenüber.
 
 ## Kernfrage
 
@@ -39,7 +39,7 @@ Deterministische Schwellen: ein Betrieb *v* mit *d*<sub>*v*</sub> Partnern über
 
 ## Befunde (gemessen, keine Behauptungen)
 
-Alle Zahlen stehen in `tests/test_claims.py`. Netze der Messreihen: die acht festen Netze `SWEEP_SEEDS` je Zelle mit je fünf Startgruppen (40 Läufe), *n* = 250, *c* = 6, Startgruppe *g* = 5, wo nichts anderes steht. „Füllt“ heißt: mindestens 90 % der Betriebe haben übernommen.
+Die Zahlen stehen in `tests/test_claims.py`. Netze der Messreihen: die acht festen Netze `SWEEP_SEEDS` je Zelle mit je fünf Startgruppen (40 Läufe), *n* = 250 (das Gitter wird auf 256 gerundet), *c* = 6, Startgruppe *g* = 5, wo nichts anderes steht. „Füllt“ heißt: mindestens 90 % der Betriebe haben übernommen. Die Experimente der App rechnen zur Laufzeit nur mit den ersten vier dieser Netze (`LIVE_SEEDS`, halb so viele Läufe); ihre Zahlen weichen deshalb von den Zahlen hier ab.
 
 | Frage | Befund |
 |---|---|
@@ -74,13 +74,13 @@ Alle Zahlen stehen in `tests/test_claims.py`. Netze der Messreihen: die acht fes
 
 ## Ehrliche Grenzen
 
-- **Deterministische Schwellen, gleiche Schwelle für alle, kein Rückschritt, statisches Netz, keine Gegenmaßnahme.** Mit Wahrscheinlichkeiten je Kontakt (wie in Experimenten mit Menschen) verschwimmt der Kipppunkt; bei verteilten Schwellen entscheidet ihre Verteilung (Granovetter 1978).
+- **Deterministische Schwellen, gleiche Schwelle für alle, kein Rückschritt, statisches Netz, keine Gegenmaßnahme.** Übernahmen mit Wahrscheinlichkeit sind nicht gebaut: Eckles u. a. (arXiv 1810.03579) zeigen in ihrem Modell aus Ring und Zufallskanten, dass schon eine kleine Wahrscheinlichkeit für Übernahmen unterhalb der Schwelle den Befund zu den Abkürzungen umkehren kann (Abkürzungen beschleunigen dann). Verteilte Schwellen (schon bei Granovetter 1978, zitiert nach Guilbeault u. a.) sind ebenfalls nicht gebaut.
 - **Startgruppe statt Einzelstarter:** der Befund hängt von ihrer Größe und ihrem Zusammenhalt (Regler *g*).
-- **Modellbefund:** die Demo zeigt Verhalten im Modell, keine Wirkung in der Wirklichkeit; die Lücke zwischen Modellen der sozialen Einflüsse und empirischen Tests ist groß (Flache u. a. 2017).
+- **Modellbefund:** die Demo zeigt Verhalten im Modell, keine Wirkung in der Wirklichkeit; Flache u. a. (2017) sehen in der Forschung zu sozialem Einfluss ein starkes Missverhältnis zwischen vielen theoretischen Studien und wenig empirischer Arbeit.
 - **Synthetische Netze** mit *n* bis 250 (Kaskadenfenster: 1 000), Mediane über acht feste Netze; die Streuung zwischen den Netzen ist nicht ausgewiesen. Das Gitter hat Randknoten; das Zwei-Gruppen-Netz ist ein Handbeispiel; die Verbünde-Experimente haben *n* = 240 (gleich große Gruppen).
 - **Der Median des Endanteils allein täuscht:** bei den Verbünden mit *r* = 2 liegt er bei 98 %, aber nur 67,5 % der Läufe füllen das Netz; darum zeigt Experiment 1 beide Größen.
-- **Kaskadenfenster: eigene Rechnung.** Die Bedingung Σ *k*(*k* − 1) *p*<sub>*k*</sub> > *z* über die Betriebe mit Grad ≤ ⌊1/θ⌋ im Poisson-Netz ist die hier hergeleitete Form (Molloy–Reed auf den verwundbaren Teil) und lässt sich als *z* · *Q*(*K*\* − 1, *z*) > 1 schreiben, wie sie nach dem frei zugänglichen Text von Watts (2002) für Poisson-Netze mit einheitlicher Schwelle steht. Die dort genannten Zahlenwerte (nach einer Abfrage der Veröffentlichung *z* ≈ 1,05 und *z* ≈ 6,14 für θ = 0,18, nicht sicher einer Abbildung zuzuordnen) stimmen am oberen Ende nicht mit 5,76 überein; das ist **nicht geklärt**. Das Fenster ist zudem nur eine Bedingung für eine zusammenhängende Gruppe verwundbarer Betriebe; die Simulation mit *n* = 1 000 zeigt es nur ungefähr.
-- **Literatur:** die bibliografischen Angaben im 📐-Expander sind nachgeschlagen (Centola und Macy 2007, Seiten 702–734; Watts 2002, 5766–5771; Granovetter 1978, 1420–1443; Flache u. a. 2017); die Arbeiten selbst sind nicht vollständig gelesen.
+- **Kaskadenfenster: eigene Rechnung.** Die Bedingung Σ *k*(*k* − 1) *p*<sub>*k*</sub> > *z* über die Betriebe mit Grad ≤ ⌊1/θ⌋ im Poisson-Netz ist die hier hergeleitete Form (Molloy–Reed auf den verwundbaren Teil) und lässt sich als *z* · *Q*(*K*\* − 1, *z*) > 1 schreiben. Die Frage nach dem Bereich, in dem die verwundbaren Betriebe eine große Gruppe bilden, stammt von Watts (2002, zitiert nach Whitney 2009); Zahlenwerte aus Watts' Arbeit werden hier nicht verglichen. Das Fenster ist zudem nur eine Bedingung für eine zusammenhängende Gruppe verwundbarer Betriebe; die Simulation mit *n* = 1 000 zeigt es nur ungefähr.
+- **Literatur.** Gelesen (die einschlägigen Stellen): Guilbeault, Becker und Centola, *Complex Contagions: A Decade in Review* (arXiv 1710.07606); Whitney, *A Dynamic Model of Cascades on Random Networks with a Threshold Rule* (arXiv 0911.4499); Eckles u. a., *Long ties accelerate noisy threshold-based contagions* (arXiv 1810.03579); Flache u. a., *Models of Social Influence* (JASSS 20(4), 2017; Zusammenfassung und Einleitung). Nicht selbst gelesen, nach diesen Arbeiten zitiert: Centola und Macy 2007, Centola 2010, Granovetter 1978, Watts 2002, Molloy und Reed 1995.
 
 ## Verifikation
 

@@ -290,15 +290,15 @@ st.markdown(
     """
 | Annahme | Was passiert, wenn sie verletzt ist | Wer setzt an |
 |---|---|---|
-| **Deterministische Schwellen** | Die Dynamik hat keinen Zufall: ein Betrieb mit genug übernommenen Partnern übernimmt sicher, sonst nie. Zufall steckt nur im Netz und in der Startgruppe. Mit einer Übernahmewahrscheinlichkeit je Kontakt (wie in Experimenten mit Menschen) verschwimmt der Kipppunkt. | – |
-| **Gleiche Schwelle für alle** | Alle Betriebe haben dieselbe Schwelle *r* bzw. θ. In der Wirklichkeit streuen Schwellen, und die Verteilung der Schwellen entscheidet über den Verlauf (Granovetter 1978); bei Watts (2002) sind es Anteile mit Heterogenität. | – |
+| **Deterministische Schwellen** | Die Dynamik hat keinen Zufall: ein Betrieb mit genug übernommenen Partnern übernimmt sicher, sonst nie. Zufall steckt nur im Netz und in der Startgruppe. Übernahmen mit Wahrscheinlichkeit sind nicht gebaut: nach Eckles u. a. kann schon eine kleine Wahrscheinlichkeit unterhalb der Schwelle den Befund zu den Abkürzungen umkehren. | – |
+| **Gleiche Schwelle für alle** | Alle Betriebe haben dieselbe Schwelle *r* bzw. θ. Verschiedene Schwellen je Betrieb (schon bei Granovetter 1978, zitiert nach Guilbeault u. a.) sind nicht gebaut. | – |
 | **Startgruppe statt Einzelstarter** | Mit einem einzelnen Starter passiert bei *r* ≥ 2 nichts, weil niemand zwei übernommene Partner hat. Der Befund hängt an der Größe und am Zusammenhalt der Startgruppe (Regler *g*). | – |
 | **Kein Rückschritt** | Wer übernommen hat, bleibt dabei. Aussteigen, Vergessen und Rückfälle fehlen. | Stück 10 (Voter-Modell) |
 | **Statisches Netz** | Die Partnerschaften ändern sich während der Ausbreitung nicht. | Stück 13 (zeitliche Netze) |
 | **Keine Gegenmaßnahme** | Niemand bremst die Ausbreitung gezielt, etwa durch Impfen oder Sperren von Knoten. | Stück 7 (Eindämmung) |
-| **Modellbefund** | Die Demo zeigt Verhalten im Modell, nicht die Wirkung in der Wirklichkeit; die Lücke zwischen Modellen und empirischen Tests ist groß (Flache u. a. 2017). | – |
+| **Modellbefund** | Die Demo zeigt Verhalten im Modell, nicht die Wirkung in der Wirklichkeit; Flache u. a. (2017) sehen in der Forschung zu sozialem Einfluss viele theoretische Studien und wenig empirische Arbeit. | – |
 | **Synthetische Netze, Ränder, Größe** | Die Zahlen gelten für diese Netztypen bei n bis 250 und für Mediane über feste Netze. Das Gitter hat Randknoten mit weniger Partnern; das Zwei-Gruppen-Netz ist ein Handbeispiel, kein Messwert eines echten Netzes. | – |
-| **Kaskadenfenster: eigene Rechnung** | Die Bedingung Σ k(k − 1) pₖ > z über die Knoten mit höchstens ⌊1/θ⌋ Partnern ist die hier hergeleitete Form für ein Poisson-Netz. Ob sie die Zahlen der Originalarbeit von Watts (2002) trifft, ist nicht geprüft. | – |
+| **Kaskadenfenster: eigene Rechnung** | Die Bedingung Σ k(k − 1) pₖ > z über die Knoten mit höchstens ⌊1/θ⌋ Partnern ist die hier hergeleitete Form für ein Poisson-Netz; die Frage nach dem Fenster stammt von Watts (2002, zitiert nach Whitney 2009), dessen Zahlen hier nicht verglichen werden. | – |
 """
 )
 
@@ -329,11 +329,16 @@ $$\sum_{k=2}^{K^*} k\,(k-1)\,p_k > z$$
 
 Das ist die Bedingung für eine unendliche Gruppe in einem Zufallsnetz mit gegebener Gradfolge (Molloy–Reed), angewandt auf den Teil der Betriebe mit Grad höchstens $K^*$. Sie liefert für $\theta = 0{,}18$ ein Fenster $z_\mathrm{unten} < z < z_\mathrm{oben}$ (Experiment 3).
 
-**Literatur.**
+**Literatur.** Gelesen (die einschlägigen Stellen):
+- Guilbeault, D., Becker, J., Centola, D. (2018): *Complex Contagions: A Decade in Review.* arXiv 1710.07606.
+- Whitney, D. E. (2009): *A Dynamic Model of Cascades on Random Networks with a Threshold Rule.* arXiv 0911.4499.
+- Eckles, D. u. a.: *Long ties accelerate noisy threshold-based contagions.* arXiv 1810.03579.
+- Flache, A. u. a. (2017): *Models of Social Influence: Towards the Next Frontiers.* JASSS 20(4), 2 (Zusammenfassung und Einleitung).
+
+Nach diesen Arbeiten zitiert, nicht selbst gelesen:
 - Centola, D., Macy, M. (2007): *Complex Contagions and the Weakness of Long Ties.* American Journal of Sociology 113(3), 702–734.
-- Watts, D. J. (2002): *A simple model of global cascades on random networks.* PNAS 99(9), 5766–5771.
-- Granovetter, M. (1978): *Threshold Models of Collective Behavior.* American Journal of Sociology 83(6), 1420–1443.
-- Flache, A. u. a. (2017): *Models of Social Influence: Towards the Next Frontiers.* JASSS 20(4), 2.
+- Watts, D. J. (2002): *A simple model of global cascades on random networks.* PNAS 99, 5766.
+- Granovetter, M. (1978): *Threshold Models of Collective Behavior.* American Journal of Sociology 83, 1420–1443.
         """
     )
 

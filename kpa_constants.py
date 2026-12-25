@@ -81,7 +81,7 @@ PRESETS = {
 PRESET_HELP = {
     "Ring ohne Abkürzungen (Voreinstellung)": "Regelmäßiger Ring mit sechs Nachbarn, Schwelle 2: die Ansteckung wandert Runde für Runde um den Ring.",
     "Abkürzungen: der Kipppunkt": "Ring mit 50 % Abkürzungen: die einfache Ansteckung wäre in wenigen Runden fertig, die Schwelle 2 bleibt in den meisten Läufen stecken (dieser Zufalls-Seed zeigt so einen Lauf; ein anderer kann das Netz füllen).",
-    "Zufallsnetz: kaum gemeinsame Partner": "Zufallsnetz mit vier Partnern je Betrieb: zwei Partner eines Betriebs haben fast nie einen gemeinsamen Partner, die Schwelle 2 stockt sofort.",
+    "Zufallsnetz: kaum gemeinsame Partner": "Zufallsnetz mit vier Partnern je Betrieb: zwei Betriebe, die Partner sind, haben nur selten noch einen gemeinsamen Partner, die Schwelle 2 stockt früh.",
     "Gemeinschaften halten auf": "Sechs Verbünde mit 97 % der Kanten innen: die Schwelle 2 füllt den eigenen Verbund und kommt nicht über die Grenze.",
     "Brücke zu schmal": "Zwei dichte Gruppen, verbunden durch eine einzige Kante: eine einfache Ansteckung geht hinüber, die Schwelle 2 nicht.",
     "Anteilsregel: Hubs sind schwer zu überzeugen": "Ein Anteil von 34 % der Partner: Knoten mit vielen Partnern brauchen viele Übernehmer, die Ausbreitung bleibt in der Startgruppe.",

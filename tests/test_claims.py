@@ -102,6 +102,16 @@ def test_edges_with_a_common_partner_by_networkx():
     assert shares[POWER] > shares[COMM] and _types()[POWER][2]["full"] < _types()[COMM][2]["full"]
 
 
+def test_complete_bipartite_graph_has_no_triangles_but_threshold_two_fills_every_run():
+    """README, Befund zu den Dreiecken: K_{125,125} ohne Dreiecke, r = 2 füllt mit g = 5 in 40 von 40 Läufen."""
+    adj = [set(range(125, 250)) for _ in range(125)] + [set(range(125)) for _ in range(125)]
+    assert all(not (adj[a] & adj[b]) for a in range(250) for b in adj[a])
+    sps = []
+    for s in SW:
+        sps += [sp for _, sp in ev.run_batch(adj, 5, s, 5, r=2)]
+    assert len(sps) == 40 and ev.cell_stats(sps)["full"] == 1.0
+
+
 # --- Startgruppe ----------------------------------------------------------------------------------------------------------------------------------
 
 
