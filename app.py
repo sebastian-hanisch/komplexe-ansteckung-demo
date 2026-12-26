@@ -115,6 +115,17 @@ Weiter unten: fünf Experimente (**🔬**), der Abschnitt **🚧 Wo die Annahmen
 """
 )
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/komplexe-ansteckung-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Manches übernimmt man erst, wenn mehrere Bekannte es tun, etwa einen neuen Messenger. Diese Demo spielt das mit Betrieben durch: Ein Betrieb übernimmt ein neues Verfahren, sobald genug seiner Partner es getan haben. Genügt ein Partner, heißt das **einfache Ansteckung**. Braucht es mehrere, heißt es **komplexe Ansteckung**. Dann reicht eine einzelne Verbindung in eine andere Gruppe nicht, weil am anderen Ende nur ein Partner ankommt. Es kommt darauf an, ob mehrere übernommene Partner beim selben Betrieb zusammentreffen. Sie können Netze wählen, Schwellen verändern, Abkürzungen einbauen und Brücken verbreitern. Es ist ein vereinfachtes Modell mit erfundenen Netzen, keine Messung an echten Betrieben.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/komplexe-ansteckung-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 with st.expander("So funktioniert die Schwellenregel", expanded=True):
     st.markdown(
         """
@@ -305,6 +316,25 @@ st.markdown(
 st.markdown("---")
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/komplexe-ansteckung-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben sind ein Netz aus Betrieben und Partnerschaften, eine Startgruppe $A_0$ und eine Schwelle. Gesucht ist, welche Betriebe am Ende übernommen haben ($A_\infty$). Der Teil zum Kaskadenfenster fragt zusätzlich, bei welchem mittleren Grad $z$ eines Zufallsnetzes ein einzelner Starter eine große Kaskade auslösen kann.
+
+| Symbol | Bedeutung |
+|---|---|
+| $A_t$, $A_0$ | Betriebe, die bis Runde $t$ übernommen haben; $A_0$ ist die Startgruppe |
+| $N(v)$, $d_v$ | die Partner des Betriebs $v$ und ihre Anzahl |
+| $s_v$ | so viele übernommene Partner braucht Betrieb $v$ |
+| $r$, $\theta$ | Schwelle als feste Zahl beziehungsweise als Anteil der Partner |
+| $A_\infty$ | Endzustand: wer am Ende übernommen hat |
+| $K^*$ | größte Partnerzahl, bei der ein einziger übernommener Partner reicht |
+| $z$, $p_k$ | mittlerer Grad und Anteil der Betriebe mit genau $k$ Partnern im Zufallsnetz |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/komplexe-ansteckung-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
 **Übernahmeregel.** $A_t$ sei die Menge der Betriebe, die bis Runde $t$ übernommen haben, $A_0$ die Startgruppe, $N(v)$ die Partner von $v$ und $d_v = |N(v)|$. Ein Betrieb $v \notin A_t$ übernimmt in Runde $t+1$, wenn
